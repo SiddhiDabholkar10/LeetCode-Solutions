@@ -5,16 +5,16 @@ class Solution(object):
         :type days: int
         :rtype: int
         """
-        def countDays(boxCapacity):
-            boxes = 1
+        def countDays(shipCapacity):
+            daysUsed = 1
             load = 0
             for i in range(len(weights)):
-                if(weights[i]+load<=boxCapacity):
+                if(weights[i]+load<=shipCapacity):
                     load+=weights[i]
                 else:
-                    boxes+=1
+                    daysUsed+=1
                     load = weights[i]
-            return boxes
+            return daysUsed
 
         low = max(weights)
         high = sum(weights)
