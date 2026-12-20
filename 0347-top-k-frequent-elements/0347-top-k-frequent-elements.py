@@ -6,14 +6,18 @@ class Solution(object):
         :type k: int
         :rtype: List[int]
         """
-        freq_map = {}
+        freqMap = {}
         for num in nums:
-            freq_map[num] = freq_map.get(num, 0) + 1
-        min_heap = []
-        for num, freq in freq_map.items():
-            if len(min_heap) < k:
-                heapq.heappush(min_heap, (freq,num))
-            elif freq > min_heap[0][0] :
-                heapq.heapreplace(min_heap, (freq,num))
-        result = [num for freq, num in min_heap]
-        return result
+            freqMap[num] = freqMap.get(num,0) + 1
+        minHeap = []
+        for num, freq in freqMap.items():
+            if(len(minHeap) < k):
+                heapq.heappush(minHeap,(freq,num))
+            elif (freq, num) > minHeap[0]:
+                heapq.heapreplace(minHeap,(freq,num))
+        
+        result = []
+        while minHeap:
+            result.append(heapq.heappop(minHeap)[1])
+
+        return result[::-1]
