@@ -10,21 +10,18 @@
  */
 class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
-        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
-
-        for (ListNode head : lists) {
-        while (head != null) {
-            minHeap.offer(head.val);
-            head = head.next;
+        PriorityQueue<ListNode> minHeap = new PriorityQueue<>((a,b) -> Integer.compare(a.val,b.val));
+        for(ListNode head: lists){
+            if(head!=null)   minHeap.offer(head);
         }
-    }
-
-    ListNode dummy = new ListNode(0);
-    ListNode curr = dummy;
-    while (!minHeap.isEmpty()) {
-        curr.next = new ListNode(minHeap.poll()); // smallest remaining value
-        curr = curr.next;
-    }
-    return dummy.next;
+        ListNode dummy = new ListNode(0);
+        ListNode curr = dummy;
+        while(!minHeap.isEmpty()){
+            ListNode smallest = minHeap.poll();
+            curr.next = smallest;
+            curr = curr.next;
+            if(smallest.next!=null) minHeap.offer(smallest.next);
+        }
+        return dummy.next;
     }
 }
